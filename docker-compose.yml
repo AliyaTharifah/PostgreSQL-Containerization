@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+  postgres_nisrina: 
+    container_name: postgres_nisrina
+    image: postgres:15-alpine
+    restart: always
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "22044:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - postgres_network
+
+  pgadmin_nisrina: 
+    container_name: pgadmin_nisrina
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: nisrina@sukses.com
+      PGADMIN_DEFAULT_PASSWORD: sukses
+    ports:
+      - "44044:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres_nisrina
+    networks:
+      - postgres_network
+
+volumes:
+  pgdata:
+  pgadmin_data:
+  
+networks:
+  postgres_network:
+    driver: bridge
